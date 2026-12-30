@@ -151,12 +151,13 @@ node tools/test-like.mjs       # 43 项：操作栏定位、自动点赞、绝�
 
 `test-like.mjs` 用 jsdom 构造仿真的贴文详情页 DOM（评论区在前、操作栏在后，和真实结构一致），
 覆盖 8 种界面语言，重点验证「已点赞的贴文绝不能被取消赞」「绝不点评论区的爱心」。
-需要 jsdom：
+需要 jsdom（在仓库根目录安装即可）：
 
 ```bash
-npm install --prefix ~/.workbuddy-ai/binaries/node/workspace jsdom
+npm install --no-save jsdom
 ```
 
+也可以用环境变量 `IGDL_NODE_WORKSPACE` 指向任意含 `node_modules` 的目录。
 没装的话该测试会打印安装提示并跳过，不影响其余测试。
 
 ---

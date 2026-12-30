@@ -16,17 +16,27 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-// jsdom 装在隔离的 node 工作区里（NODE_PATH 对 ESM 无效，必须用 createRequire 解析）
-const WORKSPACE =
-  process.env.IGDL_NODE_WORKSPACE || path.join(os.homedir(), '.workbuddy-ai', 'binaries', 'node', 'workspace');
-const requireFromWorkspace = createRequire(path.join(WORKSPACE, 'noop.js'));
+// jsdom 解析顺序：IGDL_NODE_WORKSPACE 指定的目录 → 仓库根 node_modules（npm install jsdom）→ 旧工作区路径
+// （NODE_PATH 对 ESM 无效，必须用 createRequire 解析）
+const CANDIDATES = [
+  process.env.IGDL_NODE_WORKSPACE,
+  ROOT,
+  path.join(os.homedir(), '.workbuddy-ai', 'binaries', 'node', 'workspace'),
+].filter(Boolean);
 
 let JSDOM;
-try {
-  ({ JSDOM } = requireFromWorkspace('jsdom'));
-} catch (_) {
-  console.log('\n跳过：未找到 jsdom。安装后重跑：');
-  console.log('  cd "' + WORKSPACE + '" && npm install jsdom\n');
+let jsdomFrom;
+for (const dir of CANDIDATES) {
+  try {
+    ({ JSDOM } = createRequire(path.join(dir, 'noop.js'))('jsdom'));
+    jsdomFrom = dir;
+    break;
+  } catch (_) {
+    // 继续试下一个目录
+  }
+}
+if (!JSDOM) {
+  console.log('\n跳过：未找到 jsdom。在仓库根目录执行 npm install jsdom 后重跑（或设置 IGDL_NODE_WORKSPACE 指向含 node_modules 的目录）。');
   process.exit(0);
 }
 
