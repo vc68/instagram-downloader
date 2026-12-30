@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>IGDL Offscreen</title>
+  </head>
+  <body>
+    <!--
+      离屏文档（MV3 offscreen document）
+      它存在的唯一理由：Service Worker 里没有 DOM / 没有 URL.createObjectURL。
+      这里负责：
+        1. 带扩展权限地跨域抓取 Instagram CDN 原始字节（不受 CORS 限制）
+        2. ImageBitmap -> OffscreenCanvas -> PNG 无损转码
+        3. 生成 blob: URL 供 chrome.downloads 使用
+      所有字节都只在本文档内存中流转，绝不通过 runtime 消息传递
+      （chrome 的消息通道是 JSON 序列化，ArrayBuffer 会被丢掉）。
+    -->
+    <script type="module" src="offscreen.js"></script>
+  </body>
+</html>

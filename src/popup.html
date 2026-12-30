@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IG 高清下载器</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3.5v11.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+          <path d="m7.2 10.4 4.8 4.8 4.8-4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M4.8 20.2h14.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="head-text">
+        <h1>IG 高清下载器</h1>
+        <p>最高画质 · 图片转 PNG</p>
+      </div>
+    </header>
+
+    <div class="actions">
+      <button id="btn-download" class="btn primary">下载当前贴文</button>
+      <button id="btn-rescan" class="btn ghost">重新扫描</button>
+    </div>
+    <p id="hint" class="hint">打开 Instagram 贴文或首页后点击上面的按钮。</p>
+
+    <section class="group">
+      <div class="group-title">画质与格式</div>
+
+      <label class="row">
+        <span class="row-label">
+          图片转 PNG
+          <em>无损转码，体积会比 JPEG 大</em>
+        </span>
+        <input type="checkbox" id="png" class="switch" />
+      </label>
+
+      <label class="row">
+        <span class="row-label">
+          尝试获取原图
+          <em>剥离平台压缩参数，多花一点时间</em>
+        </span>
+        <input type="checkbox" id="tryOriginal" class="switch" />
+      </label>
+    </section>
+
+    <section class="group">
+      <div class="group-title">下载</div>
+
+      <label class="row">
+        <span class="row-label">
+          下载时自动点赞
+          <em>点「全部下载」时顺便给该贴文点赞；已赞过则跳过</em>
+        </span>
+        <input type="checkbox" id="autoLike" class="switch" />
+      </label>
+
+      <label class="row">
+        <span class="row-label">
+          并发数
+          <em>1–6，越大越快</em>
+        </span>
+        <input type="number" id="concurrency" class="num" min="1" max="6" step="1" />
+      </label>
+    </section>
+
+    <section class="group">
+      <div class="group-title">保存位置与命名</div>
+
+      <label class="row col">
+        <span class="row-label">保存文件夹</span>
+        <input type="text" id="folder" class="text" spellcheck="false" />
+      </label>
+
+      <label class="row col">
+        <span class="row-label">文件命名</span>
+        <input type="text" id="template" class="text" spellcheck="false" />
+      </label>
+
+      <p class="vars">
+        可用变量：<code>{shortcode}</code> <code>{username}</code> <code>{index}</code> <code>{date}</code>
+      </p>
+    </section>
+
+    <section class="group">
+      <div class="group-title">界面</div>
+
+      <label class="row">
+        <span class="row-label">
+          在页面注入按钮
+          <em>关闭后不再往 Instagram 页面加任何元素</em>
+        </span>
+        <input type="checkbox" id="enabled" class="switch" />
+      </label>
+
+      <label class="row">
+        <span class="row-label">
+          详情页浮动面板
+          <em>右下角圆形按钮，可逐项下载</em>
+        </span>
+        <input type="checkbox" id="showPanel" class="switch" />
+      </label>
+    </section>
+
+    <footer class="foot">
+      <span id="status" class="status"></span>
+      <button id="btn-reset" class="link">恢复默认</button>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

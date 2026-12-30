@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "IG 高清下载器 · Instagram 最高画质下载",
+  "version": "1.0.0",
+  "description": "在 Instagram 每个贴文注入「全部下载」按钮：无损下载最高画质视频，图片自动无损转码为 PNG（支持轮播图、ZIP 打包）。",
+  "minimum_chrome_version": "116",
+
+  "permissions": [
+    "downloads",
+    "storage",
+    "offscreen"
+  ],
+
+  "host_permissions": [
+    "https://*.instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*"
+  ],
+
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://*.instagram.com/*"],
+      "js": ["src/inject.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://*.instagram.com/*"],
+      "js": ["src/content.js"],
+      "css": ["src/content.css"],
+      "world": "ISOLATED",
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "IG 高清下载器",
+    "default_icon": {
+      "16": "src/icons/icon16.png",
+      "48": "src/icons/icon48.png",
+      "128": "src/icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "src/icons/icon16.png",
+    "48": "src/icons/icon48.png",
+    "128": "src/icons/icon128.png"
+  }
+}
